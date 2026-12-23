@@ -187,12 +187,12 @@ function disegna() {
 const viva = () => body.dataset.state === 'sensore' || body.dataset.state === 'dito';
 
 /* ---------- il giro: avanza, si assesta, si blocca ---------- */
-const VEL = .17;                                  // tutta la sequenza non dura mai meno di sei secondi
+const VEL = .3;                                   // tutta la sequenza non dura mai meno di tre secondi e mezzo
 let prima = 0, inFondo = 0, guida = false, modo = 'dito';
 function giro(t) {
   const dt = Math.min(.05, (t - prima) / 1000 || .016); prima = t;
   const st = body.dataset.state, v = cur, r = rx;
-  { const passo = (target - cur) * (1 - Math.exp(-dt / (guida ? .32 : calm ? .06 : .3))), tetto = guida || calm ? 1 : VEL * dt;   // lento: mai più di VEL al secondo, anche con un colpo di polso
+  { const passo = (target - cur) * (1 - Math.exp(-dt / (guida ? .32 : calm ? .06 : .2))), tetto = guida || calm ? 1 : VEL * dt;   // lento: mai più di VEL al secondo, anche con un colpo di polso
     cur += Math.max(-tetto, Math.min(tetto, passo)); } if (Math.abs(target - cur) < .0004) cur = target;
   rx += (rxT - rx) * (1 - Math.exp(-dt / .3)); if (Math.abs(rxT - rx) < .0008) rx = rxT;
   if (viva()) {
@@ -220,9 +220,9 @@ $('#rifai').addEventListener('click', rifai);
 
 /* ---------- inclinazione ---------- */
 /* L'assetto si ricava dalla gravità (non da beta e gamma crudi): stabile anche a telefono dritto.
-   La finestra di 50° scorre con la mano. Il segnale passa da un filtro (LISCIO) e da una zona morta (GIOCO):
+   La finestra di 40° scorre con la mano. Il segnale passa da un filtro (LISCIO) e da una zona morta (GIOCO):
    il tremito della mano resta sotto soglia e l'immagine sta ferma. */
-const AMP = 50, FERMO = 2.5, GIOCO = .8, LISCIO = .09, RAD = Math.PI / 180;
+const AMP = 40, FERMO = 2.5, GIOCO = .8, LISCIO = .09, RAD = Math.PI / 180;
 let base = null, verso = 1, passo = null, campioni = [], ultimo = 0, filtro = null, tenuto = 0, latoF = 0;
 function assetto(e) {
   const b = e.beta * RAD, g = e.gamma * RAD, a = (screen.orientation?.angle ?? window.orientation ?? 0) * RAD;
