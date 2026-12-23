@@ -86,3 +86,15 @@ body:not([data-state=soglia]):not([data-state=attesa]) #nota .finta{display:inli
 }
 @media(max-height:600px) and (max-aspect-ratio:1/1){#fine p{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
+
+/* il congedo: dopo il chicco si torna alla foto vera del banco, con le strade per tutto il sito */
+.congedo{display:none}
+body.saluto .chicco{display:none}
+body.saluto .congedo{display:block;animation:sale 1s var(--ease) both}
+body.saluto:not([data-state=soglia]):not([data-state=attesa]) #banco{opacity:1;visibility:visible;transition:opacity 1.1s var(--ease),visibility 0s;background:linear-gradient(0deg,rgba(1,22,29,.97) 0%,rgba(1,28,37,.9) 44%,rgba(1,50,64,.5) 74%,rgba(1,32,42,.6) 100%),url(assets/leva/banco.webp?v=3) 62% 30%/cover no-repeat var(--notte)}
+body.saluto #nota .finta{display:none!important}
+body.saluto #nota .vera{display:inline!important}
+.congedo .grande{min-height:54px;font-size:min(7.6vw,4.3vh,40px)}
+@keyframes sale{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){body.saluto .congedo{animation:none}}
+@media(max-height:600px) and (max-aspect-ratio:1/1){.congedo .grande{min-height:46px}.congedo h2{font-size:min(9vw,5.4vh)}}

@@ -208,9 +208,12 @@ function giro(t) {
 function ferma() {                                // il finale: niente sensore, niente dito, solo i link
   modo = body.dataset.state; inFondo = 0; target = 1; rxT = 0; dito = null;
   stato('fine'); fine.setAttribute('aria-hidden', 'false');
+  clearTimeout(saluto); saluto = setTimeout(() => body.classList.add('saluto'), calm ? 0 : 2200);   // un attimo sul chicco, poi il congedo
 }
+let saluto = 0;
 function rifai() {
   if (body.dataset.state !== 'fine') return;
+  clearTimeout(saluto); body.classList.remove('saluto');
   fine.setAttribute('aria-hidden', 'true'); guida = true; target = 0; rxT = 0; calibra(); stato(modo);
 }
 $('#rifai').addEventListener('click', rifai);
