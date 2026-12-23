@@ -4,16 +4,16 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
 <title>Dentro la leva · Gran Caffè Gambrinus</title>
 <meta name="description" content="Dentro la macchina a leva, fino al chicco: il caffè napoletano del Gran Caffè Gambrinus.">
-<meta name="theme-color" content="#04191f">
+<meta name="theme-color" content="#012a35">
 <link rel="icon" href="assets/logo.png">
 <link rel="preload" as="font" type="font/woff2" href="assets/Worcester.woff2" crossorigin>
-<link rel="stylesheet" href="leva.css?v=20261223d">
+<link rel="stylesheet" href="leva.css?v=20261223n">
 </head>
 <body data-state="soglia">
 <main id="scena">
-  <canvas id="tela" role="img" aria-label="La macchina a leva si smonta pezzo per pezzo, fino al chicco"></canvas>
+  <canvas id="tela" role="img" aria-label="Il gruppo a leva si apre pezzo per pezzo, fino al chicco"></canvas>
   <div class="velo"></div>
-  <a class="casa" href="index.html">Gambrinus</a>
+  <div id="banco" aria-hidden="true"></div>
 
   <div id="pezzi" aria-hidden="true"></div>
 
@@ -25,18 +25,27 @@
 
   <p id="gesto" aria-live="polite"><svg viewBox="0 0 40 56" aria-hidden="true"><rect x="7" y="3" width="26" height="50" rx="5"/><path d="M17 47.5h6"/></svg><b></b></p>
 
-  <h2 class="frase" data-at=".425,.585">Ogni pezzo<br><em>ha un compito.</em></h2>
-  <h2 class="frase" data-at=".69,.81">Acqua, forza,<br><em>caffè.</em></h2>
+  <h2 class="frase" data-at=".40,.585">Ogni pezzo<br><em>ha un compito.</em></h2>
+  <h2 class="frase" data-at=".715,.845">Acqua, forza,<br><em>caffè.</em></h2>
 
-  <section id="fine">
+  <section id="fine" aria-hidden="true">
     <h2>Il chicco.<br><em>Tostato a lungo.</em></h2>
     <p>Cioccolato, pane tostato, nocciola. Le percentuali? Restano un segreto.</p>
-    <nav><a href="caffe.html">Il rito completo</a><a href="index.html">Il Caffè</a></nav>
+    <nav aria-label="Dove andare adesso">
+      <a class="grande" href="menu.html">Il menù</a>
+      <a class="grande" href="index.html">Il sito</a>
+    </nav>
+    <button id="rifai" type="button">Rifai</button>
   </section>
 
-  <p id="nota">Immagini della macchina: ricostruzione illustrativa, non la macchina del locale.</p>
+  <p id="nota"><span class="vera">Foto: Gran Caffè Gambrinus.</span><span class="finta">Immagini della macchina: ricostruzione illustrativa.</span></p>
+
+  <header id="testata">
+    <a class="casa" href="index.html" aria-label="Gran Caffè Gambrinus, torna al sito">Gambrinus</a>
+    <a class="chiudi" href="index.html">Chiudi</a>
+  </header>
 </main>
-<noscript><p class="noscript"><a href="caffe.html">Il rito completo</a></p></noscript>
-<script src="leva.js?v=20261223d"></script>
+<noscript><p class="noscript"><a href="menu.html">Il menù</a> · <a href="index.html">Il sito</a></p></noscript>
+<script src="leva.js?v=20261223n"></script>
 </body>
 </html>

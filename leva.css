@@ -1,28 +1,37 @@
-/* La macchina in mano — palette e font del sito */
+/* La leva in mano — palette e caratteri ufficiali: blu #016680, oro #d7c048, avorio #ded1bc */
 @font-face{font-family:Worcester;src:url(assets/Worcester.woff2) format('woff2');font-display:swap}
 @font-face{font-family:Raleway;src:url(assets/Raleway-Regular.woff2) format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:Raleway;src:url(assets/Raleway-SemiBold.woff2) format('woff2');font-weight:600;font-display:swap}
 :root{
-  --night:#04191f;--gold:#d7c048;--ivory:#efe6d6;--ease:cubic-bezier(.2,.7,.1,1);
+  --blu:#016680;--notte:#01202a;--gold:#d7c048;--ivory:#ded1bc;--ease:cubic-bezier(.2,.7,.1,1);
   --pad:clamp(22px,6vw,72px);--sotto:calc(env(safe-area-inset-bottom) + 18px);
-  --ombra:0 1px 2px rgba(0,0,0,.9),0 2px 14px rgba(0,0,0,.65)
+  --ombra:0 1px 2px rgba(0,12,16,.9),0 2px 14px rgba(0,12,16,.6)
 }
 *{box-sizing:border-box;margin:0}
-html,body{height:100%;overflow:hidden;background:var(--night);overscroll-behavior:none}
+html,body{height:100%;overflow:hidden;background:var(--notte);overscroll-behavior:none}
 body{color:var(--ivory);font:400 16px/1.5 Raleway,system-ui,sans-serif;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 #scena{position:fixed;inset:0;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab}
 #scena:active{cursor:grabbing}
+[data-state=fine] #scena{cursor:default}
 #tela{position:absolute;inset:0;width:100%;height:100%;display:block}
-.velo{position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,rgba(2,10,12,.9) 0%,rgba(2,10,12,.62) 20%,transparent 42%),linear-gradient(180deg,rgba(2,10,12,.55) 0%,transparent 18%)}
+.velo{position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,rgba(1,22,29,.92) 0%,rgba(1,22,29,.6) 20%,transparent 40%),linear-gradient(180deg,rgba(1,22,29,.5) 0%,transparent 16%)}
 a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 em{font-style:normal;color:var(--gold)}
-h2,.titolo,.casa,.pezzo,#gesto b{font-family:Worcester,Georgia,serif;font-weight:400;letter-spacing:-.02em;line-height:.94;text-shadow:var(--ombra)}
+h2,.titolo,.casa,.pezzo,#gesto b,.grande{font-family:Worcester,Georgia,serif;font-weight:400;letter-spacing:-.02em;line-height:.94;text-shadow:var(--ombra)}
 :focus-visible{outline:1px solid var(--gold);outline-offset:6px}
 
-.casa{position:absolute;z-index:6;left:calc(var(--pad) - 10px);top:calc(env(safe-area-inset-top) + 8px);padding:12px 10px;font-size:22px;letter-spacing:-.01em}
+/* uscita: sempre sopra a tutto, sempre toccabile */
+#testata{position:absolute;z-index:9;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top) + 6px) calc(var(--pad) - 12px) 0;pointer-events:none}
+#testata a{pointer-events:auto;display:flex;align-items:center;min-height:48px;padding:0 12px}
+.casa{font-size:22px;letter-spacing:-.01em}
+.chiudi{font:600 13px/1 Raleway,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-shadow:var(--ombra)}
+.chiudi::after{content:"";width:13px;height:13px;margin-left:10px;background:linear-gradient(45deg,transparent calc(50% - .7px),var(--gold) calc(50% - .7px),var(--gold) calc(50% + .7px),transparent calc(50% + .7px)),linear-gradient(-45deg,transparent calc(50% - .7px),var(--gold) calc(50% - .7px),var(--gold) calc(50% + .7px),transparent calc(50% + .7px))}
 
-/* soglia: un solo gesto, tutto lo schermo */
-#soglia{position:absolute;inset:0;z-index:5;width:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;padding:0 var(--pad) calc(var(--sotto) + 52px);border:0;background:none;color:inherit;font:inherit;cursor:pointer;transition:opacity .7s,visibility 0s .7s}
+/* soglia: la foto vera del banco, poi un solo gesto */
+#banco{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(0deg,rgba(1,32,42,.96) 0%,rgba(1,40,52,.78) 30%,rgba(1,70,88,.3) 62%,rgba(1,32,42,.55) 100%),url(assets/leva/banco.webp?v=3) 62% 30%/cover no-repeat var(--notte);transition:opacity 1.1s var(--ease),visibility 0s 1.1s}
+body:not([data-state=soglia]):not([data-state=attesa]) #banco{opacity:0;visibility:hidden}
+#soglia{position:absolute;inset:0;z-index:5;width:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;padding:0 var(--pad) calc(var(--sotto) + 52px);transition:opacity .7s,visibility 0s .7s}
 #soglia:focus-visible{outline-offset:-10px}
 .titolo{font-size:min(17vw,10.5vh,150px);animation:sale 1.5s .15s var(--ease) both}
 .invito{margin-top:min(3vh,24px);font:600 15px/1.3 Raleway,sans-serif;letter-spacing:.02em;text-shadow:var(--ombra);animation:sale 1.5s .4s var(--ease) both}
@@ -42,28 +51,38 @@ body:not([data-state=soglia]):not([data-state=attesa]) #soglia{opacity:0;visibil
 @keyframes inclina{0%,12%{transform:perspective(120px) rotateX(0)}55%,70%{transform:perspective(120px) rotateX(58deg)}100%{transform:perspective(120px) rotateX(0)}}
 @keyframes tira{0%,10%{transform:translateY(8px);opacity:0}30%{opacity:1}70%{transform:translateY(-10px);opacity:1}90%,100%{transform:translateY(-14px);opacity:0}}
 
-.frase{position:absolute;z-index:3;left:var(--pad);right:var(--pad);bottom:calc(var(--sotto) + 26px);font-size:min(13.4vw,8.4vh,110px);opacity:0;pointer-events:none;will-change:transform,opacity}
+.frase{position:absolute;z-index:3;left:var(--pad);right:var(--pad);bottom:calc(var(--sotto) + 26px);font-size:min(11.4vw,6.6vh,104px);opacity:0;pointer-events:none;will-change:transform,opacity}
 
 /* i nomi, come in una tavola tecnica */
 #pezzi{position:absolute;inset:0;z-index:3;pointer-events:none}
-.pezzo{position:absolute;left:0;top:0;font-size:clamp(16px,4.5vw,24px);line-height:1;letter-spacing:0;white-space:pre;opacity:0;will-change:transform,opacity;text-shadow:0 0 3px #02090b,0 1px 2px #000,0 0 14px #000}
+.pezzo{position:absolute;left:0;top:0;font-size:clamp(16px,4.4vw,24px);line-height:1;letter-spacing:0;white-space:pre;opacity:0;will-change:transform,opacity;text-shadow:0 0 3px #01141a,0 1px 2px #000,0 0 14px #01141a}
 
-#fine{position:absolute;z-index:4;left:var(--pad);right:var(--pad);bottom:calc(var(--sotto) + 48px);opacity:0;visibility:hidden}
-#fine h2{font-size:min(13.4vw,8.4vh,110px)}
-#fine p{max-width:24em;text-wrap:balance;margin-top:16px;font-weight:600;font-size:15px;text-shadow:var(--ombra)}
-#fine nav{display:flex;gap:28px;margin-top:12px}
-#fine a{padding:12px 0 10px;font-weight:600;font-size:16px;text-shadow:var(--ombra);background:linear-gradient(var(--gold),var(--gold)) 0 calc(100% - 7px)/100% 1px no-repeat}
+/* il finale: fermo, due porte grandi e «Rifai» */
+#fine{position:absolute;z-index:7;left:var(--pad);right:var(--pad);bottom:calc(var(--sotto) + 40px);opacity:0;visibility:hidden;pointer-events:none}
+[data-state=fine] #fine{pointer-events:auto}
+[data-state=fine] .velo{background:linear-gradient(0deg,rgba(1,22,29,.96) 0%,rgba(1,22,29,.8) 34%,rgba(1,22,29,.2) 62%,transparent 74%),linear-gradient(180deg,rgba(1,22,29,.6) 0%,transparent 16%)}
+#fine h2{font-size:min(11.4vw,6.6vh,104px)}
+#fine p{max-width:24em;text-wrap:balance;margin-top:14px;font-weight:600;font-size:15px;text-shadow:var(--ombra)}
+#fine nav{display:flex;flex-direction:column;margin-top:18px;border-top:1px solid rgba(215,192,72,.55)}
+.grande{display:flex;justify-content:space-between;align-items:center;min-height:64px;padding:8px 2px 4px;font-size:min(9vw,5vh,44px);letter-spacing:-.01em;border-bottom:1px solid rgba(215,192,72,.55)}
+.grande::after{content:"";width:26px;height:9px;flex:none;margin-left:16px;background:linear-gradient(var(--gold),var(--gold)) 0 50%/100% 1px no-repeat,linear-gradient(45deg,transparent 46%,var(--gold) 46%,var(--gold) 58%,transparent 58%) 100% 0/9px 9px no-repeat}
+#rifai{display:block;min-height:48px;margin-top:4px;padding:14px 14px 10px 2px;font:600 13px/1 Raleway,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-shadow:var(--ombra)}
 
-#nota{position:absolute;z-index:4;left:var(--pad);right:var(--pad);bottom:var(--sotto);font-size:11px;line-height:1.35;text-wrap:balance;opacity:.78;pointer-events:none;text-shadow:var(--ombra)}
-#nota.inizio{text-align:center}
+#nota{position:absolute;z-index:4;left:var(--pad);right:var(--pad);bottom:var(--sotto);font-size:11px;line-height:1.35;text-align:center;opacity:.72;pointer-events:none;text-shadow:var(--ombra)}
+#nota .finta,body:not([data-state=soglia]):not([data-state=attesa]) #nota .vera{display:none}
+body:not([data-state=soglia]):not([data-state=attesa]) #nota .finta{display:inline}
+[data-state=fine] #nota{text-align:left}
 .noscript{position:fixed;inset:auto 0 40px;text-align:center}
 
 @media(min-aspect-ratio:1/1){
   #soglia{align-items:flex-start;text-align:left}
   .titolo{font-size:min(13vw,24vh)}
-  .frase{font-size:min(5.2vw,13vh)}
-  #fine h2{font-size:min(8vw,15vh)}
-  #nota.inizio{text-align:left}
+  .frase{font-size:min(5.2vw,13vh);right:62%}
+  #fine{right:auto;width:min(40vw,520px)}
+  #fine h2{font-size:min(6vw,12vh)}
+  .grande{font-size:min(3.4vw,6vh)}
+  #nota,#nota.inizio{text-align:left}
   #gesto{align-items:flex-start;text-align:left}
 }
-@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+@media(max-height:600px) and (max-aspect-ratio:1/1){#fine p{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
