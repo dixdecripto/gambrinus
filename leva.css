@@ -1,0 +1,69 @@
+/* La macchina in mano — palette e font del sito */
+@font-face{font-family:Worcester;src:url(assets/Worcester.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Raleway;src:url(assets/Raleway-Regular.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Raleway;src:url(assets/Raleway-SemiBold.woff2) format('woff2');font-weight:600;font-display:swap}
+:root{
+  --night:#04191f;--gold:#d7c048;--ivory:#efe6d6;--ease:cubic-bezier(.2,.7,.1,1);
+  --pad:clamp(22px,6vw,72px);--sotto:calc(env(safe-area-inset-bottom) + 18px);
+  --ombra:0 1px 2px rgba(0,0,0,.9),0 2px 14px rgba(0,0,0,.65)
+}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:var(--night);overscroll-behavior:none}
+body{color:var(--ivory);font:400 16px/1.5 Raleway,system-ui,sans-serif;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+#scena{position:fixed;inset:0;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab}
+#scena:active{cursor:grabbing}
+#tela{position:absolute;inset:0;width:100%;height:100%;display:block}
+.velo{position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,rgba(2,10,12,.9) 0%,rgba(2,10,12,.62) 20%,transparent 42%),linear-gradient(180deg,rgba(2,10,12,.55) 0%,transparent 18%)}
+a{color:inherit;text-decoration:none}
+em{font-style:normal;color:var(--gold)}
+h2,.titolo,.casa,.pezzo,#gesto b{font-family:Worcester,Georgia,serif;font-weight:400;letter-spacing:-.02em;line-height:.94;text-shadow:var(--ombra)}
+:focus-visible{outline:1px solid var(--gold);outline-offset:6px}
+
+.casa{position:absolute;z-index:6;left:calc(var(--pad) - 10px);top:calc(env(safe-area-inset-top) + 8px);padding:12px 10px;font-size:22px;letter-spacing:-.01em}
+
+/* soglia: un solo gesto, tutto lo schermo */
+#soglia{position:absolute;inset:0;z-index:5;width:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;padding:0 var(--pad) calc(var(--sotto) + 52px);border:0;background:none;color:inherit;font:inherit;cursor:pointer;transition:opacity .7s,visibility 0s .7s}
+#soglia:focus-visible{outline-offset:-10px}
+.titolo{font-size:min(17vw,10.5vh,150px);animation:sale 1.5s .15s var(--ease) both}
+.invito{margin-top:min(3vh,24px);font:600 15px/1.3 Raleway,sans-serif;letter-spacing:.02em;text-shadow:var(--ombra);animation:sale 1.5s .4s var(--ease) both}
+.carico{display:block;width:120px;height:1px;margin-top:14px;background:rgba(222,209,188,.28);overflow:hidden;transition:opacity .8s}
+.carico i{display:block;height:100%;background:var(--gold);transform:scaleX(0);transform-origin:0 50%;transition:transform .35s linear}
+.pronta .carico{opacity:0}
+body:not([data-state=soglia]):not([data-state=attesa]) #soglia{opacity:0;visibility:hidden}
+[data-state=attesa] .titolo,[data-state=attesa] .invito{opacity:.35;transition:opacity .4s}
+@keyframes sale{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+/* il gesto da fare, finché non lo si fa */
+#gesto{position:absolute;z-index:4;left:var(--pad);right:var(--pad);bottom:calc(var(--sotto) + 62px);display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center;pointer-events:none;opacity:0;transition:opacity .6s}
+#gesto.on{opacity:1;transition-delay:.35s}
+#gesto b{font-size:min(9.4vw,46px)}
+#gesto svg{width:30px;height:42px;fill:none;stroke:var(--gold);stroke-width:1.4;stroke-linecap:round;transform-origin:50% 90%;animation:inclina 2.8s ease-in-out infinite}
+#gesto.dito svg{animation-name:tira}
+@keyframes inclina{0%,12%{transform:perspective(120px) rotateX(0)}55%,70%{transform:perspective(120px) rotateX(58deg)}100%{transform:perspective(120px) rotateX(0)}}
+@keyframes tira{0%,10%{transform:translateY(8px);opacity:0}30%{opacity:1}70%{transform:translateY(-10px);opacity:1}90%,100%{transform:translateY(-14px);opacity:0}}
+
+.frase{position:absolute;z-index:3;left:var(--pad);right:var(--pad);bottom:calc(var(--sotto) + 26px);font-size:min(13.4vw,8.4vh,110px);opacity:0;pointer-events:none;will-change:transform,opacity}
+
+/* i nomi, come in una tavola tecnica */
+#pezzi{position:absolute;inset:0;z-index:3;pointer-events:none}
+.pezzo{position:absolute;left:0;top:0;font-size:clamp(16px,4.5vw,24px);line-height:1;letter-spacing:0;white-space:pre;opacity:0;will-change:transform,opacity;text-shadow:0 0 3px #02090b,0 1px 2px #000,0 0 14px #000}
+
+#fine{position:absolute;z-index:4;left:var(--pad);right:var(--pad);bottom:calc(var(--sotto) + 48px);opacity:0;visibility:hidden}
+#fine h2{font-size:min(13.4vw,8.4vh,110px)}
+#fine p{max-width:24em;text-wrap:balance;margin-top:16px;font-weight:600;font-size:15px;text-shadow:var(--ombra)}
+#fine nav{display:flex;gap:28px;margin-top:12px}
+#fine a{padding:12px 0 10px;font-weight:600;font-size:16px;text-shadow:var(--ombra);background:linear-gradient(var(--gold),var(--gold)) 0 calc(100% - 7px)/100% 1px no-repeat}
+
+#nota{position:absolute;z-index:4;left:var(--pad);right:var(--pad);bottom:var(--sotto);font-size:11px;line-height:1.35;text-wrap:balance;opacity:.78;pointer-events:none;text-shadow:var(--ombra)}
+#nota.inizio{text-align:center}
+.noscript{position:fixed;inset:auto 0 40px;text-align:center}
+
+@media(min-aspect-ratio:1/1){
+  #soglia{align-items:flex-start;text-align:left}
+  .titolo{font-size:min(13vw,24vh)}
+  .frase{font-size:min(5.2vw,13vh)}
+  #fine h2{font-size:min(8vw,15vh)}
+  #nota.inizio{text-align:left}
+  #gesto{align-items:flex-start;text-align:left}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}

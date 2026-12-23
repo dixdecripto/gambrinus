@@ -4,25 +4,26 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
 <title>Gran Caffè Gambrinus</title>
 <meta name="description" content="Il Gran Caffè Gambrinus, dal 1860 in Piazza Trieste e Trento a Napoli.">
+<meta name="theme-color" content="#071417">
 <link rel="icon" href="assets/logo.png">
-<link rel="preload" as="image" href="assets/home-intro.jpg">
-<link rel="stylesheet" href="style.css?v=20261021a">
+<link rel="preload" as="image" href="assets/home-intro.webp">
+<link rel="stylesheet" href="style.css?v=20261223a">
 </head>
 <body>
 <div class="home-root">
 <div class="progress"></div>
 <header class="bar">
   <a class="logo" href="index.html"><span>Gambrinus</span></a>
-  <nav><a href="index.html" aria-current="page">Il Caffè</a><a href="caffe.html">Il rito</a><a href="storia.html">La famiglia</a><a href="giornale.html">Il giornale</a></nav>
-  <button class="burger">Menu</button>
+  <nav><a href="index.html" aria-current="page">Il Caffè</a><a href="caffe.html">Il rito</a><a href="storia.html">La famiglia</a><a href="giornale.html">Il giornale</a><a href="menu.html">Il menù</a></nav>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
 </header>
-<nav class="sheet"><a href="index.html">Il Caffè</a><a href="caffe.html">Il rito</a><a href="storia.html">La famiglia</a><a href="giornale.html">Il giornale</a></nav>
+<nav class="sheet" id="menu" aria-label="Menu"><a href="index.html">Il Caffè</a><a href="caffe.html">Il rito</a><a href="storia.html">La famiglia</a><a href="giornale.html">Il giornale</a><a href="menu.html">Il menù</a><a href="leva.html">La leva in mano</a></nav>
 
 <main>
 <!-- entrare nel caffè: la sala a tutto schermo, lo scroll ti porta dentro -->
 <section class="entry" aria-label="Ingresso">
   <div class="entry-pin">
-    <div class="entry-img"><div class="entry-load"><img src="assets/home-intro.jpg" alt="Le sale storiche del Gran Caffè Gambrinus"></div></div>
+    <div class="entry-img"><div class="entry-load"><img src="assets/home-intro.webp" alt="Le sale storiche del Gran Caffè Gambrinus"></div></div>
     <div class="entry-veil"></div>
     <div class="entry-sign">
       <p class="tag">Napoli · Piazza Trieste e Trento · dal 1860</p>
@@ -40,20 +41,20 @@
 
 <section class="intro">
   <h2 data-reveal><span class="line"><span>Tra il Palazzo Reale</span></span><span class="line"><span>e il San Carlo,</span></span><span class="line"><span><em>un banco.</em></span></span></h2>
-  <div data-reveal><p class="fade">Dal 1860 il Gambrinus accoglie Napoli al piano terra del Palazzo della Foresteria. Nel 1890 l'architetto Antonio Curri firma il rinnovamento delle sale: il 3 novembre il Gambrinus si presenta alla città.</p></div>
+  <div data-reveal><p class="fade">Nel 1860 il Gran Caffè apre al piano terra del Palazzo della Foresteria. Nel 1890 l’architetto Antonio Curri firma il rinnovamento delle sale: il 3 novembre il Gambrinus si presenta alla città.</p></div>
 </section>
 <div class="facts" data-reveal>
   <div class="fade"><strong>1860</strong><span class="tag muted">Il primo caffè servito</span></div>
   <div class="fade"><strong>1890</strong><span class="tag muted">Le sale di Antonio Curri</span></div>
-  <div class="fade"><strong>1973</strong><span class="tag muted">La famiglia Sergio riapre le porte</span></div>
+  <div class="fade"><strong>1973</strong><span class="tag muted">La famiglia Sergio lo rileva</span></div>
 </div>
 
 <section class="rooms" aria-label="Le sale">
   <div class="rooms-pin">
     <div class="rooms-track">
-      <div class="rooms-head" data-reveal><p class="tag muted">Dentro</p><h2><span class="line"><span>Ogni giorno,</span></span><span class="line"><span><em>dal 1860.</em></span></span></h2></div>
-      <figure class="room"><figure><img src="assets/articolo-specchi.jpeg" alt="Sala degli Specchi" loading="lazy"></figure><figcaption><h3>Sala degli Specchi</h3><span class="tag muted">Restituita nel 2025</span></figcaption></figure>
-      <figure class="room"><figure><img src="assets/barista.jpg" alt="Il banco del Gambrinus con le tazzine" loading="lazy"></figure><figcaption><h3>Il banco</h3><span class="tag muted">Dove si tira la leva</span></figcaption></figure>
+      <div class="rooms-head" data-reveal><p class="tag muted">Dentro</p><h2><span class="line"><span>Le sale,</span></span><span class="line"><span><em>il banco.</em></span></span></h2></div>
+      <figure class="room"><figure><img src="assets/articolo-specchi.jpeg" alt="Sala degli Specchi" loading="lazy"></figure><figcaption><h3>Sala degli Specchi</h3><span class="tag muted">Restituita al Caffè</span></figcaption></figure>
+      <figure class="room"><figure><img src="assets/barista.webp" alt="Il banco del Gambrinus con le tazzine" loading="lazy"></figure><figcaption><h3>Il banco</h3><span class="tag muted">Dove si tira la leva</span></figcaption></figure>
       <figure class="room"><figure><img src="assets/caffetteria.jpg" alt="La tazzina decorata del Gambrinus" loading="lazy"></figure><figcaption><h3>La tazzina</h3><span class="tag muted">Servita bollente</span></figcaption></figure>
       <figure class="room"><figure><img src="assets/cinque-regole.jpg" alt="Caffè e giornale a un tavolo del Gambrinus" loading="lazy"></figure><figcaption><h3>Il tavolino</h3><span class="tag muted">Caffè e giornale</span></figcaption></figure>
     </div>
@@ -70,7 +71,7 @@
 </section>
 
 <section class="split">
-  <figure><img data-parallax=".1" src="assets/articolo-rinascita.jpg" alt="La famiglia Sergio e la storia del Gambrinus" loading="lazy"></figure>
+  <figure><img data-parallax=".1" src="assets/articolo-rinascita.webp" alt="La famiglia Sergio e la storia del Gambrinus" loading="lazy"></figure>
   <div class="split-copy" data-reveal>
     <p class="tag">La famiglia</p>
     <h2><span class="line"><span>Dal 1973,</span></span><span class="line"><span>una famiglia</span></span><span class="line"><span>per le sue sale.</span></span></h2>
@@ -83,9 +84,9 @@
   <div class="stories-head" data-reveal><h2><span class="line"><span>Il giornale.</span></span></h2><a class="cta fade" style="color:var(--ink);border-color:var(--blue)" href="giornale.html">Tutti i racconti</a></div>
   <div class="grid4">
     <a class="card" data-reveal href="https://grancaffegambrinus.com/i-segreti-del-caffe-napoletano-secondo-gambrinus/" target="_blank" rel="noopener"><figure><img src="assets/articolo-segreti.jpg" alt="" loading="lazy"></figure><div class="meta tag"><span>Caffè</span><span>14.12.25</span></div><h3>I segreti del caffè napoletano</h3></a>
-    <a class="card" data-reveal href="https://grancaffegambrinus.com/la-rinascita-del-gran-caffe-gambrinus/" target="_blank" rel="noopener"><figure><img src="assets/articolo-rinascita.jpg" alt="" loading="lazy"></figure><div class="meta tag"><span>Famiglia</span><span>30.11.25</span></div><h3>La rinascita del Gambrinus</h3></a>
+    <a class="card" data-reveal href="https://grancaffegambrinus.com/la-rinascita-del-gran-caffe-gambrinus/" target="_blank" rel="noopener"><figure><img src="assets/articolo-rinascita.webp" alt="" loading="lazy"></figure><div class="meta tag"><span>Famiglia</span><span>30.11.25</span></div><h3>La rinascita del Gambrinus</h3></a>
     <a class="card" data-reveal href="https://grancaffegambrinus.com/gran-caffe-gambrinus-ecco-la-nuova-sala/" target="_blank" rel="noopener"><figure><img src="assets/articolo-specchi.jpeg" alt="" loading="lazy"></figure><div class="meta tag"><span>Sale</span><span>24.11.25</span></div><h3>Ecco la nuova sala</h3></a>
-    <a class="card" data-reveal href="https://grancaffegambrinus.com/la-tazza-americana-mug/" target="_blank" rel="noopener"><figure><img src="assets/articolo-mug.png" alt="" loading="lazy"></figure><div class="meta tag"><span>Caffè</span><span>21.03.26</span></div><h3>La tazza americana mug</h3></a>
+    <a class="card" data-reveal href="https://grancaffegambrinus.com/la-tazza-americana-mug/" target="_blank" rel="noopener"><figure><img src="assets/articolo-mug.webp" alt="" loading="lazy"></figure><div class="meta tag"><span>Caffè</span><span>21.03.26</span></div><h3>La tazza americana mug</h3></a>
   </div>
 </section>
 </main>
@@ -99,7 +100,6 @@
   </div>
 </footer>
 </div>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="main.js?v=20261021a"></script>
+<script src="main.js?v=20261223a"></script>
 </body>
 </html>

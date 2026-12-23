@@ -244,3 +244,112 @@ footer{background:var(--blue);color:var(--ivory);padding:16vh var(--pad) 40px;po
 .chapter h2,.chapter p,.film-title h1,.film-title p,.entry-inside h2,.entry-sign h1,.ritual h2,.page-hero h1,.secret p,.bean-cards p,.bean-cards strong{text-shadow:0 1px 2px rgba(0,0,0,.9),0 2px 10px rgba(0,0,0,.6)}
 .chapter p,.film-title p{font-weight:600;color:#efe6d6}
 .bean-cards{padding-top:20vh;background:linear-gradient(0deg,rgba(2,10,12,.9) 45%,transparent);inset:auto 0 0;padding-left:var(--pad);padding-right:var(--pad);padding-bottom:12vh}
+
+
+/* ============ REVISIONE 23/12/2026 ============ */
+/* --barra = quanto è alta la barra di Safari quando è aperta: le scene riempiono lo schermo grande (lvh),
+   i testi in basso restano sempre dentro quello piccolo (svh) */
+:root{--barra:0px;--schermo:100vh;--testa:64px}
+@supports(height:100svh){:root{--barra:calc(100lvh - 100svh);--schermo:100svh}}
+body,.bar{font-variant-numeric:lining-nums}
+.bar{-webkit-backdrop-filter:blur(8px)}
+
+/* menu: bersaglio da dito, stato dichiarato, voci chiuse fuori dalla tabulazione */
+.burger{padding:18px 20px;margin:-16px -20px -16px 0;min-height:48px;letter-spacing:.2em}
+.sheet{visibility:hidden;overflow-y:auto;transition:clip-path .8s var(--ease),visibility 0s .8s}
+.menu-open .sheet{visibility:visible;transition:clip-path .8s var(--ease)}
+body.menu-open{overflow:hidden}
+.menu-open .bar{background:none;border-color:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
+
+/* occhielli staccati dai titoli */
+.entry-inside>.tag,.page-hero .tag,.journal-hero>.tag,.rooms-head>.tag,.ritual-copy>.tag{margin-bottom:18px}
+.film-title p.tag{font-size:11px;margin:0 0 20px;max-width:none;opacity:.85}
+.cta{white-space:nowrap}
+.split-copy .cta,.secrets-copy .cta{align-self:flex-start}
+
+/* veli dove il testo sta sulla foto */
+.entry-veil{background:radial-gradient(ellipse at 50% 50%,rgba(7,20,23,.36),rgba(7,20,23,.72) 78%),linear-gradient(0deg,rgba(7,20,23,.92),transparent 48%)}
+.entry-sign .tag,.entry-hint,.cta{text-shadow:0 1px 3px rgba(0,0,0,.9)}
+.split .cta,.stories .cta,.cta:hover{text-shadow:none}
+.muted{opacity:.74}.card .meta{opacity:.75}
+.entry-sign{bottom:var(--barra)}
+.entry-hint{bottom:calc(5vh + var(--barra))}
+.entry-inside{bottom:calc(10vh + var(--barra))}
+.entry-inside::before{content:'';position:absolute;z-index:-1;inset:-26vh calc(var(--pad)*-1) calc(-10vh - var(--barra));background:linear-gradient(0deg,rgba(7,20,23,.94),rgba(7,20,23,.8) 55%,transparent)}
+.page-hero::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(7,20,23,.85),rgba(7,20,23,.45) 40%,transparent 65%)}
+.page-hero>div{z-index:1}
+.page-hero{padding-bottom:calc(12vh + var(--barra))}
+.page-hero .tag{text-shadow:0 1px 3px #000}
+.chapter{bottom:calc(12vh + var(--barra))}
+.film-hud{bottom:calc(28px + var(--barra))}
+.bean-cards{padding-bottom:calc(12vh + var(--barra))}
+.bean-cards .muted{opacity:.85}
+
+/* oro su avorio non si legge (1,5:1): sul chiaro la parola prende il blu */
+.fivem em,.m-row .big{color:var(--blue)}
+.source{opacity:.8}
+.foot-row{color:var(--paper)}.foot-row .muted{opacity:1}
+
+/* parallasse: la foto è più alta della cornice, niente filo bianco sopra o sotto */
+.split figure,.secrets figure,.tl-item figure{position:relative}
+.split figure img,.secrets figure img,.tl-item figure img{position:absolute;left:0;top:-10%;height:120%}
+
+/* film: il canvas dei fotogrammi si comporta come foto e video */
+.layer canvas{display:block;width:100%;height:100%;object-fit:cover}
+.part b{font-size:10px}
+@media(min-aspect-ratio:1/1){
+  .entry-veil{background:radial-gradient(ellipse at 50% 50%,rgba(7,20,23,.56),rgba(7,20,23,.7) 78%),linear-gradient(0deg,rgba(7,20,23,.92),transparent 48%)}
+  .chapter.top:not(.right)::before{content:'';position:absolute;z-index:-1;inset:-16vh -60% -18vh calc(var(--pad)*-1);background:radial-gradient(ellipse at 0 45%,rgba(2,10,12,.9) 35%,transparent 72%)}
+  .layer.fit{-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}}
+
+/* foto degli articoli al telefono, dove il cursore non c'è */
+.jfoto{display:none}
+
+@media(max-width:760px){
+  .entry-inside h2{font-size:15vw}
+  .foot-big{font-size:min(15.4vw,64px)}
+  .entry-sign .tag{letter-spacing:.14em;white-space:nowrap}
+  .intro{padding-bottom:10vh}
+  .rooms-pin{padding:var(--testa) 0 var(--barra)}
+  .room figure{height:calc(var(--schermo)*.58)}
+  .room figcaption{flex-direction:column;gap:8px}
+  .stories-head{flex-direction:column;align-items:flex-start;gap:0;margin-bottom:6vh}
+  .stories,.fivem,.people{padding-top:14vh;padding-bottom:14vh}
+  .split-copy,.secrets-copy{padding-top:12vh;padding-bottom:12vh}
+  .journal-hero{padding:20vh var(--pad) 8vh}
+  .foot-row a{padding:7px 0;margin:-3px 0}
+  .jfoto{display:block;aspect-ratio:3/2;overflow:hidden;margin-bottom:8px}
+  .jfoto img{width:100%;height:100%;object-fit:cover}
+  .m-row p,.person p{font-size:16px}
+}
+
+/* film in verticale: macchina sopra, testo sotto, etichette dentro lo schermo */
+@media(max-aspect-ratio:1/1){
+  .layer.fit img,.layer.fit video,.layer.fit canvas{object-fit:fill;position:absolute;max-width:none;width:min(160vw,calc(var(--schermo)*.8));height:auto;left:50%;top:calc(var(--schermo)*.31);transform:translate(-50%,-50%);-webkit-mask-image:linear-gradient(180deg,transparent,#000 9%,#000 86%,transparent),linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,transparent,#000 9%,#000 86%,transparent),linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-composite:intersect}
+  .film-title{padding-bottom:calc(78px + var(--barra))}
+  .film-title h1{font-size:min(20vw,calc(var(--schermo)*.11))}
+  .film-title p{margin-top:18px}
+  .film-hud{bottom:calc(24px + var(--barra))}
+  .chapter{bottom:calc(74px + var(--barra));max-width:none;right:var(--pad)}
+  .chapter h2{font-size:min(11.6vw,54px);margin:12px 0 14px}
+  .chapter p{max-width:34em;font-size:15px;line-height:1.55;opacity:1}
+  .chapter.top{bottom:auto;top:calc(var(--testa) + 3vh)}
+  .chapter.top::before{content:'';position:absolute;z-index:-1;inset:calc(var(--testa)*-1 - 3vh) calc(var(--pad)*-1) -90px;background:linear-gradient(180deg,rgba(2,10,12,.95),rgba(2,10,12,.86) 68%,transparent)}
+  .part i{width:16px}
+  .part.giu{width:0;height:0;gap:0}
+  .part.giu i{position:absolute;left:0;width:1px;height:16px}
+  .part.giu i{top:0}
+  .part.giu i::before{top:-2px;left:-2px}
+  .part.giu b{position:absolute;left:-14px}
+  .part.giu b{top:15px}.part.fine b{left:auto;right:-22px}
+  .part.lungo i{height:28px}.part.lungo b{top:27px}
+  .bean-cards{padding:14vh var(--pad) calc(58px + var(--barra));gap:18px 20px}
+  .bean-cards article{padding:12px 0 0}
+  .bean-cards p{font-size:13px}
+}
+
+/* «Riduci movimento» attivo sull'iPhone: senza animazioni il titolo d'apertura restava invisibile */
+@media(prefers-reduced-motion:reduce){
+  .entry-sign .tag,.entry-sign h1 span,.entry-hint{opacity:1;transform:none}
+  .entry-sign .rule{width:min(240px,40vw)}
+}

@@ -3,17 +3,18 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
 <title>Il giornale · Gran Caffè Gambrinus</title>
+<meta name="theme-color" content="#071417">
 <link rel="icon" href="assets/logo.png">
-<link rel="stylesheet" href="style.css?v=20261014i">
+<link rel="stylesheet" href="style.css?v=20261223a">
 </head>
 <body style="background:var(--paper)">
 <div class="progress"></div>
 <header class="bar">
   <a class="logo" href="index.html"><span>Gambrinus</span></a>
-  <nav><a href="index.html">Il Caffè</a><a href="caffe.html">Il rito</a><a href="storia.html">La famiglia</a><a href="giornale.html" aria-current="page">Il giornale</a></nav>
-  <button class="burger">Menu</button>
+  <nav><a href="index.html">Il Caffè</a><a href="caffe.html">Il rito</a><a href="storia.html">La famiglia</a><a href="giornale.html" aria-current="page">Il giornale</a><a href="menu.html">Il menù</a></nav>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
 </header>
-<nav class="sheet"><a href="index.html">Il Caffè</a><a href="caffe.html">Il rito</a><a href="storia.html">La famiglia</a><a href="giornale.html">Il giornale</a></nav>
+<nav class="sheet" id="menu" aria-label="Menu"><a href="index.html">Il Caffè</a><a href="caffe.html">Il rito</a><a href="storia.html">La famiglia</a><a href="giornale.html">Il giornale</a><a href="menu.html">Il menù</a><a href="leva.html">La leva in mano</a></nav>
 
 <main>
 <section class="journal-hero" data-reveal>
@@ -21,12 +22,12 @@
   <h1><span class="line"><span>Il giornale.</span></span></h1>
 </section>
 <section class="journal-list">
-  <a class="jrow" data-reveal data-img="assets/articolo-mug.png" href="https://grancaffegambrinus.com/la-tazza-americana-mug/" target="_blank" rel="noopener"><span class="tag muted">21.03.26</span><h2>La tazza americana mug</h2><span>Michele Sergio · Cultura del caffè</span></a>
+  <a class="jrow" data-reveal data-img="assets/articolo-mug.webp" href="https://grancaffegambrinus.com/la-tazza-americana-mug/" target="_blank" rel="noopener"><span class="tag muted">21.03.26</span><h2>La tazza americana mug</h2><span>Michele Sergio · Cultura del caffè</span></a>
   <a class="jrow" data-reveal data-img="assets/articolo-segreti.jpg" href="https://grancaffegambrinus.com/i-segreti-del-caffe-napoletano-secondo-gambrinus/" target="_blank" rel="noopener"><span class="tag muted">14.12.25</span><h2>I segreti del caffè napoletano</h2><span>Michele Sergio · Cultura del caffè</span></a>
-  <a class="jrow" data-reveal data-img="assets/articolo-rinascita.jpg" href="https://grancaffegambrinus.com/la-rinascita-del-gran-caffe-gambrinus/" target="_blank" rel="noopener"><span class="tag muted">30.11.25</span><h2>La rinascita del Gambrinus</h2><span>Michele Sergio · Famiglia</span></a>
+  <a class="jrow" data-reveal data-img="assets/articolo-rinascita.webp" href="https://grancaffegambrinus.com/la-rinascita-del-gran-caffe-gambrinus/" target="_blank" rel="noopener"><span class="tag muted">30.11.25</span><h2>La rinascita del Gambrinus</h2><span>Michele Sergio · Famiglia</span></a>
   <a class="jrow" data-reveal data-img="assets/articolo-specchi.jpeg" href="https://grancaffegambrinus.com/gran-caffe-gambrinus-ecco-la-nuova-sala/" target="_blank" rel="noopener"><span class="tag muted">24.11.25</span><h2>Ecco la nuova sala</h2><span>Emanuela Sorrentino · Sale</span></a>
-  <a class="jrow" data-reveal data-img="assets/cinque-regole.jpg" href="https://grancaffegambrinus.com/" target="_blank" rel="noopener"><span class="tag muted">28.03.18</span><h2>Le cinque regole dell'espresso</h2><span>Michele Sergio · Il Roma</span></a>
-  <a class="jrow" data-reveal data-img="assets/barista.jpg" href="https://grancaffegambrinus.com/" target="_blank" rel="noopener"><span class="tag muted">22.02.18</span><h2>Il barista a Napoli</h2><span>Michele Sergio · L'Espresso Napoletano</span></a>
+  <a class="jrow" data-reveal data-img="assets/cinque-regole.jpg" href="https://grancaffegambrinus.com/le-cinque-regole-per-un-espresso-napoletano-perfetto/" target="_blank" rel="noopener"><span class="tag muted">28.03.18</span><h2>Le cinque regole dell’espresso</h2><span>Michele Sergio · Il Roma</span></a>
+  <a class="jrow" data-reveal data-img="assets/barista.webp" href="https://grancaffegambrinus.com/il-barista-a-napoli/" target="_blank" rel="noopener"><span class="tag muted">22.02.18</span><h2>Il barista a Napoli</h2><span>Michele Sergio · L’Espresso Napoletano</span></a>
 </section>
 </main>
 
@@ -38,7 +39,6 @@
     <div><span class="muted">Gli articoli si aprono sul sito ufficiale del Gambrinus.</span></div>
   </div>
 </footer>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="main.js?v=20261014i"></script>
+<script src="main.js?v=20261223a"></script>
 </body>
 </html>
