@@ -39,6 +39,17 @@
     });
   } else items.forEach(show);
 
+  /* i loro video: la copertina è nostra, il video parte da YouTube solo quando lo si tocca */
+  [].forEach.call(document.querySelectorAll('.play'), function (b) {
+    b.addEventListener('click', function () {
+      if (b.classList.contains('on')) return;
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.v + '?autoplay=1&rel=0&playsinline=1';
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.title = b.getAttribute('aria-label');
+      b.classList.add('on'); b.appendChild(f);
+    });
+  });
+
   /* barra piena dopo il primo scorrimento + parallasse dentro gli archi (pochi punti percentuali, solo transform) */
   var par = [].slice.call(document.querySelectorAll('[data-p]')), solid = null, tick = false;
   function frame() {

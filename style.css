@@ -314,3 +314,9 @@ h1 em,h2 em,.bye em{-webkit-box-decoration-break:clone;box-decoration-break:clon
 /* ——— giro di pulizia (23/12, 16:45): via sottolineature oro e anelli, come nella home ——— */
 h1 em,h2 em,.bye em{background:none}
 .arch.ring::before{display:none}
+
+/* ——— 23/12, 17:00 · niente archi nelle pagine interne: foto rettangolari ——— */
+:root{--arch:0}
+.feat h2{font-size:clamp(32px,4.2vw,62px);line-height:1.02}
+.feat .arch{aspect-ratio:4/3;max-width:min(640px,88vw)}
+.item .arch{aspect-ratio:4/3}
