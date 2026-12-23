@@ -40,7 +40,7 @@
     if (becco) { r = becco.getBoundingClientRect(); pts.push(rel(r.left + r.width * 0.245, r.top + r.height * 0.962)); }
     [].forEach.call(d.querySelectorAll('.k'), function (k) { r = k.getBoundingClientRect(); pts.push(rel(r.left, r.top)); });
     if (tz) { r = tz.getBoundingClientRect(); pts.push(rel(r.left + r.width * 0.457, r.top + r.height * 0.362)); }
-    else { r = main.getBoundingClientRect(); pts.push(rel(pts[pts.length - 1][0] + m.left, r.bottom - 40)); }
+    else { var fi = d.getElementById('fine'); if (fi) { r = fi.getBoundingClientRect(); pts.push(rel(r.left + r.width * 0.49, r.top + r.height * 0.36)); } }
     return pts;
   }
   function disegna() {
