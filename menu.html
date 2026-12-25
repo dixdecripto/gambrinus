@@ -6,33 +6,50 @@
 <meta name="description" content="Il menù del Gran Caffè Gambrinus, nella tua lingua.">
 <meta name="theme-color" content="#016680">
 <link rel="icon" href="assets/logo.png">
+<link rel="apple-touch-icon" href="assets/icona-180.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:site_name" content="Gran Caffè Gambrinus">
+<meta property="og:title" content="Il menù · Gran Caffè Gambrinus">
+<meta property="og:description" content="Il menù del Gran Caffè Gambrinus, nella tua lingua.">
+<meta property="og:url" content="https://dixdecripto.github.io/gambrinus/menu.html">
+<meta property="og:image" content="https://dixdecripto.github.io/gambrinus/assets/og-gambrinus.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="La Sala degli Specchi del Gran Caffè Gambrinus">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Menu","@id":"https://dixdecripto.github.io/gambrinus/menu.html#menu","name":"Il menù del Gran Caffè Gambrinus","url":"https://dixdecripto.github.io/gambrinus/menu.html","inLanguage":["it","en","es","fr","de","ja"],"hasMenuSection":[{"@type":"MenuSection","name":"Caffetteria"},{"@type":"MenuSection","name":"Bar"},{"@type":"MenuSection","name":"Da portare a casa"},{"@type":"MenuSection","name":"Pasticceria"},{"@type":"MenuSection","name":"Cucina"},{"@type":"MenuSection","name":"Gelateria"},{"@type":"MenuSection","name":"Cocktail"},{"@type":"MenuSection","name":"Bollicine"},{"@type":"MenuSection","name":"Vini"},{"@type":"MenuSection","name":"Liquori e distillati"}]}
+</script>
 <link rel="preload" as="font" type="font/woff2" href="assets/Worcester.woff2" crossorigin>
-<link rel="stylesheet" href="menu.css?v=20261223a">
+<link rel="stylesheet" href="menu.css?v=20261224e">
 </head>
 <body>
+<a class="salta" href="#menu">Vai al menù</a>
 <header class="top">
-  <a class="mark" href="index.html" aria-label="Gran Caffè Gambrinus">Gambrinus</a>
-  <button class="lang-btn" aria-haspopup="true" aria-expanded="false"><span class="lang-now">IT</span></button>
+  <a class="mark" lang="it" href="index.html" aria-label="Gran Caffè Gambrinus">Gambrinus</a>
+  <button class="lang-btn" type="button" aria-expanded="false"><span class="lang-now">IT</span></button>
   <ul class="lang-list" hidden></ul>
 </header>
 
 <section class="hello">
-  <img class="hello-img" src="assets/sala-michele.jpeg" alt="La sala del Gran Caffè Gambrinus">
+  <img class="hello-img" src="assets/sala-michele.jpeg" width="800" height="533" fetchpriority="high" alt="La sala del Gran Caffè Gambrinus">
   <div class="hello-copy">
-    <p class="eyebrow">Gran Caffè Gambrinus · Napoli, 1860</p>
-    <h1 class="hello-h"></h1>
+    <p class="eyebrow" lang="it">Gran Caffè Gambrinus · Napoli, 1860</p>
+    <h1 class="hello-h">Il menù</h1>
     <p class="hello-p"></p>
   </div>
 </section>
 
 <nav class="tabs" aria-label="Sezioni del menù"><div class="tabs-in"></div></nav>
 
-<main id="menu"></main>
+<main id="menu" tabindex="-1"></main>
+<noscript><p class="foot">Il menù ha bisogno di JavaScript. Il menù ufficiale è su <a href="https://menu.grancaffegambrinus.com/">menu.grancaffegambrinus.com</a>.</p></noscript>
 
 <footer class="foot">
   <p class="foot-note"></p>
-  <p class="foot-small">Via Chiaia 1/2 · Piazza Trieste e Trento · Napoli · <a href="tel:+39081417582">+39 081 417582</a></p>
-  <p class="foot-small muted">Anteprima privata · studio di menù. Voci, prezzi e fotografie dal menù ufficiale menu.grancaffegambrinus.com (file del 06/08/2025).</p>
+  <p class="foot-small" lang="it">Via Chiaia 1/2 · Piazza Trieste e Trento · Napoli · <a href="tel:+39081417582">+39 081 417582</a> · <a href="privacy.html">Privacy e note</a></p>
+  <p class="foot-small muted" lang="it">Anteprima privata · studio di menù. Voci, prezzi e fotografie dal menù ufficiale menu.grancaffegambrinus.com (file del 06/08/2025).</p>
 </footer>
 
 <div class="dock">
@@ -42,36 +59,36 @@
 
 <div class="scrim" hidden></div>
 
-<aside class="sheet item-sheet" aria-hidden="true" role="dialog">
+<aside class="sheet item-sheet" aria-hidden="true" inert role="dialog" aria-modal="true" aria-labelledby="nome-voce">
   <button class="close" aria-label="Chiudi"></button>
   <div class="item-photo"><img alt=""></div>
   <div class="item-body">
     <p class="eyebrow item-sec"></p>
-    <h2 class="item-name"></h2>
+    <h2 class="item-name" id="nome-voce"></h2>
     <p class="item-desc"></p>
     <p class="item-story" hidden></p>
     <div class="item-row"><span class="item-price"></span><button class="btn item-add"></button></div>
   </div>
 </aside>
 
-<aside class="sheet ask-sheet" aria-hidden="true" role="dialog">
+<aside class="sheet ask-sheet" aria-hidden="true" inert role="dialog" aria-modal="true" aria-labelledby="nome-chiedi">
   <button class="close" aria-label="Chiudi"></button>
-  <p class="eyebrow ask-eyebrow"></p>
-  <div class="ask-log" aria-live="polite"></div>
+  <p class="eyebrow ask-eyebrow" id="nome-chiedi"></p>
+  <div class="ask-log" role="log" aria-live="polite" aria-labelledby="nome-chiedi" tabindex="0"></div>
   <div class="ask-chips"></div>
-  <form class="ask-form"><input class="ask-in" type="text" autocomplete="off" enterkeyhint="send"><button class="ask-go" aria-label="Invia"></button></form>
+  <form class="ask-form"><input class="ask-in" type="text" maxlength="200" aria-label="Chiedi al Gambrinus" autocomplete="off" enterkeyhint="send"><button class="ask-go" aria-label="Invia"></button></form>
 </aside>
 
-<aside class="sheet table-sheet" aria-hidden="true" role="dialog">
+<aside class="sheet table-sheet" aria-hidden="true" inert role="dialog" aria-modal="true" aria-labelledby="nome-tavolo">
   <button class="close" aria-label="Chiudi"></button>
-  <p class="eyebrow table-eyebrow"></p>
+  <p class="eyebrow table-eyebrow" id="nome-tavolo"></p>
   <ul class="table-list"></ul>
-  <div class="table-total"><span class="table-total-l"></span><span class="table-total-v"></span></div>
+  <div class="table-total" role="status" aria-atomic="true"><span class="table-total-l"></span><span class="table-total-v"></span></div>
   <button class="btn table-show"></button>
   <p class="table-hint muted"></p>
 </aside>
 
-<section class="waiter" hidden>
+<section class="waiter" role="dialog" aria-modal="true" aria-label="Per il cameriere" lang="it" hidden>
   <button class="close light" aria-label="Chiudi"></button>
   <p class="eyebrow">Gran Caffè Gambrinus · Per il cameriere</p>
   <h2>Vorremmo ordinare</h2>
@@ -80,7 +97,7 @@
   <p class="waiter-note">Lista preparata dal cliente sul menù digitale. Da confermare al tavolo.</p>
 </section>
 
-<script src="menu-data.js?v=20261223a"></script>
-<script src="menu.js?v=20261223a"></script>
+<script src="menu-data.js?v=20261224b"></script>
+<script src="menu.js?v=20261224f"></script>
 </body>
 </html>

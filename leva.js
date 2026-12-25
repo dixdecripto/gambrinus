@@ -208,12 +208,16 @@ function giro(t) {
 function ferma() {                                // il finale: niente sensore, niente dito, solo i link
   modo = body.dataset.state; inFondo = 0; target = 1; rxT = 0; dito = null;
   stato('fine'); fine.setAttribute('aria-hidden', 'false');
-  clearTimeout(saluto); saluto = setTimeout(() => body.classList.add('saluto'), calm ? 0 : 2200);   // un attimo sul chicco, poi il congedo
+  clearTimeout(saluto); saluto = setTimeout(() => {                     // un attimo sul chicco, poi il congedo (anche con «riduci movimento»: il testo va letto)
+    body.classList.add('saluto');
+    if (document.activeElement === body) fine.focus({ preventScroll: true });   // chi usa la tastiera riparte dai link
+  }, 2200);
 }
 let saluto = 0;
 function rifai() {
   if (body.dataset.state !== 'fine') return;
   clearTimeout(saluto); body.classList.remove('saluto');
+  if (fine.contains(document.activeElement)) document.activeElement.blur();
   fine.setAttribute('aria-hidden', 'true'); guida = true; target = 0; rxT = 0; calibra(); stato(modo);
 }
 $('#rifai').addEventListener('click', rifai);

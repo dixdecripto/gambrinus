@@ -5,6 +5,31 @@
   var calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var main = d.getElementById('main');
 
+  /* ---------- indice da telefono ---------- */
+  var bar = d.querySelector('.bar'), apri = d.querySelector('.apri');
+  if (bar && apri) {
+    var chiudi = function (fuoco) {
+      if (!bar.classList.contains('aperta')) return;
+      bar.classList.remove('aperta');
+      apri.setAttribute('aria-expanded', 'false');
+      apri.setAttribute('aria-label', 'Apri l’indice delle pagine');
+      if (fuoco) apri.focus();
+    };
+    apri.addEventListener('click', function () {
+      if (bar.classList.contains('aperta')) { chiudi(); return; }
+      bar.classList.add('aperta');
+      apri.setAttribute('aria-expanded', 'true');
+      apri.setAttribute('aria-label', 'Chiudi l’indice delle pagine');
+    });
+    d.addEventListener('keydown', function (e) { if (e.key === 'Escape') chiudi(true); });
+    d.addEventListener('click', function (e) { if (!bar.contains(e.target)) chiudi(); });
+    bar.addEventListener('focusout', function (e) { if (e.relatedTarget && !bar.contains(e.relatedTarget)) chiudi(); });
+    bar.querySelector('nav').addEventListener('click', function (e) { if (e.target.closest('a')) chiudi(); });
+    var largo = matchMedia('(min-width:900px)');
+    var seLargo = function () { if (largo.matches) chiudi(); };
+    if (largo.addEventListener) largo.addEventListener('change', seLargo); else if (largo.addListener) largo.addListener(seLargo);
+  }
+
   /* ---------- comparsa dei blocchi ---------- */
   var st = [].slice.call(d.querySelectorAll('.st'));
   if ('IntersectionObserver' in window && !calmo) {
@@ -17,13 +42,15 @@
   /* ---------- video: parte al tocco ---------- */
   [].forEach.call(d.querySelectorAll('.v'), function (b) {
     b.addEventListener('click', function () {
-      if (b.classList.contains('on')) return;
-      var f = d.createElement('iframe');
+      var f = d.createElement('iframe'), box = d.createElement('div');
       f.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.v + '?autoplay=1&rel=0&playsinline=1';
       f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
       f.allowFullscreen = true;
-      f.title = b.getAttribute('aria-label') || 'Video';
-      b.classList.add('on'); b.appendChild(f);
+      f.title = (b.getAttribute('aria-label') || 'Video').replace('Guarda il video: ', 'Video: ');
+      /* il lettore prende il posto del bottone: un iframe dentro un <button> non è HTML valido e i suoi comandi possono non ricevere il tocco */
+      box.className = b.className + ' on'; box.appendChild(f);
+      b.parentNode.replaceChild(box, b);
+      try { f.focus(); } catch (x) {}
     });
   });
 
